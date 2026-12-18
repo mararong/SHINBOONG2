@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#19382d">
+  <title>신붕이 키우기</title>
+  <link rel="icon" href="assets/tile_flag.png">
+  <link rel="stylesheet" href="styles.css?v=31">
+  <script defer src="equipment.js?v=26"></script>
+  <script defer src="curriculum.js?v=27"></script>
+  <script defer src="dungeons.js?v=30"></script>
+  <script defer src="combat.js?v=31"></script>
+  <script defer src="game.js?v=31"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="profile">
+        <span class="avatar"><img src="assets/hero-green.webp" alt=""></span>
+        <strong class="brand">신붕이</strong>
+      </div>
+      <div class="wallet">
+        <div class="currency gold">
+          <img src="assets/tile_coin.png" alt="">
+          <span>골드</span><b id="gold">0</b>
+        </div>
+        <div class="currency gems">
+          <img src="assets/tile_gem.png" alt="">
+          <span>보석</span><b id="gems">0</b>
+        </div>
+        <div class="currency stones">
+          <img src="assets/stone.svg" alt="">
+          <span>강화석</span><b id="stones">0</b>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="battle" aria-label="사냥터">
+        <div class="arena" id="arena">
+          <div class="battle-top">
+            <div class="stage-label">
+              <div class="stage-code"><span id="stage-label">스테이지</span><h1 id="stage-name" aria-label="스테이지 1-1">1-1</h1></div>
+              <div class="stage-location"><span id="subject-breadcrumb">초등 국어</span><strong id="subject-title">받침 단원</strong></div>
+            </div>
+            <div class="power-badge" id="power-badge" title="공격력 × 치명타 피해 배율 × 10">
+              <img src="assets/icons/swords.png" alt="">
+              <div><small>전투력</small><b id="combat-power">100</b></div>
+            </div>
+          </div>
+          <div class="character player">
+            <span class="shadow"></span>
+            <div class="actor" id="player">
+              <div class="hero" role="img" aria-label="신붕이">
+                <svg viewBox="0 0 280 490" fill="none" stroke="#152e22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <defs>
+                    <clipPath id="hair-cut"><path d="M0 0H280V233L188 232 170 239 145 227 118 215 105 221 70 218 0 220Z"/></clipPath>
+                    <clipPath id="hoodie-cut"><path d="M0 221H105L116 210 143 222 171 231H280V394L216 393 206 397 162 399 93 388 0 378Z"/></clipPath>
+                    <g id="sneaker">
+                      <path d="M-14 -15L21 -8 15 70 -26 68Z" fill="#f9bda5"/>
+                      <path d="M-24 36L18 40 16 64 -27 67Z" fill="#fffae6"/>
+                      <path d="M-24 47L16 50" stroke="#488058" stroke-width="5"/>
+                      <path d="M-27 63Q-7 75 8 55Q26 49 31 68Q59 73 58 100Q26 115 -32 103Q-37 74 -27 63Z" fill="#f9f2df"/>
+                      <path d="M-30 63L-15 70Q-19 87 -10 93L-33 91Z" fill="#459b64" stroke-width="4"/>
+                      <path d="M-8 95Q-4 67 30 68M5 96Q18 77 49 82M-32 92Q8 101 58 90" stroke="#326140" stroke-width="5"/>
+                    </g>
+                  </defs>
+                  <g id="stride">
+                    <g id="front-foot"><use href="#sneaker" x="184" y="370"/></g>
+                    <g id="rear-foot"><use href="#sneaker" x="96" y="381"/></g>
+                    <g id="spine">
+                      <g id="sleeve">
+                        <path d="M170 281Q175 236 211 249Q228 260 233 285L257 305 229 339Q185 317 170 281Z" fill="#388657"/>
+                        <path d="M218 322L247 294 261 305 232 337Z" fill="#4eb16d"/>
+                        <g id="grip">
+                          <image id="battle-weapon" x="-34" y="-191" width="68" height="238" href="assets/item_pencil.png"/>
+                        </g>
+                        <path d="M232 330Q232 317 246 311Q262 304 270 315Q280 331 266 342Q246 351 232 330Z" fill="#ffcfb2"/>
+                        <path d="M257 322L269 318M260 332L272 328" stroke="#d69277" stroke-width="4"/>
+                      </g>
+                      <image width="280" height="490" href="assets/hero-green.webp" clip-path="url(#hoodie-cut)"/>
+                      <path d="M88 384Q128 396 149 392L155 382M155 392Q187 399 214 392"/>
+                      <image id="hero-head" width="280" height="490" href="assets/hero-green.webp" clip-path="url(#hair-cut)"/>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="nameplate" id="player-name">신붕이</div>
+            <div class="player-hp" id="player-hp"><i></i></div>
+          </div>
+          <div class="character foe">
+            <div class="enemy-info"><b><span id="enemy-name">받침 슬라임</span> <small id="enemy-attack">공격 3</small></b><div class="enemy-hp"><i id="enemy-hp"></i></div><span id="enemy-hp-text">24 / 24</span></div>
+            <span class="shadow"></span>
+            <div class="actor" id="foe"><img id="foe-sprite" src="assets/slime-green.webp" alt=""><span class="jamo" id="jamo" aria-hidden="true">ㄱ</span><span class="crown" aria-hidden="true"><i>ㄱ</i><i>ㄱ</i></span></div>
+          </div>
+          <canvas id="combat-fx" aria-hidden="true"></canvas>
+          <div id="effects" aria-hidden="true"></div>
+        </div>
+        <div class="battle-divider">
+          <span class="status" id="status"><i aria-hidden="true"></i><span>자동 사냥</span></span>
+          <span id="battle-caption">다음 스테이지</span>
+          <div class="stage-progress" id="stage-progress" role="progressbar" aria-label="스테이지 처치 수" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+            <div class="segments" id="segments"><i></i><i></i><i></i><i></i><i></i></div>
+            <b id="stage-count">0 / 5</b>
+          </div>
+        </div>
+        <div class="toast" id="toast" role="status" hidden></div>
+      </section>
+
+      <div class="menu-region" id="menu-region">
+        <div class="hunt-cards" id="hunt-view">
+          <article class="exam">
+            <div class="exam-art"><img id="exam-image" src="assets/slime-green.webp" alt=""><span id="exam-mark" aria-hidden="true">ㄲ</span></div>
+            <div class="exam-copy">
+              <span class="exam-type">시험 보스</span>
+              <h2 id="exam-name">쌍받침 대왕</h2>
+              <small id="exam-state">1-14 통과 후 도전 가능</small>
+            </div>
+            <button class="primary boss-button" id="boss-button" aria-label="시험 보스 도전" disabled>도전</button>
+          </article>
+          <section class="quests" id="quests">
+            <div class="panel-heading quest-heading">
+              <h2><img src="assets/ui/quest.png" alt="">퀘스트</h2>
+              <div class="quest-heading-actions">
+                <span class="summary" id="quest-summary"></span>
+                <button class="secondary quest-claim-all" id="quest-claim-all" type="button" data-action="claim-all"
+                    title="성장·반복 퀘스트 보석 보상 받기" disabled>
+                  일괄 받기 <span id="quest-gem-total" hidden><img src="assets/tile_gem.png" alt="보석"><b></b></span>
+                </button>
+              </div>
+            </div>
+            <div class="quest-switch" role="group" aria-label="퀘스트 종류">
+              <button id="quest-growth" type="button" data-action="quest-tab" data-id="growth" aria-pressed="true">성장 퀘스트 <i hidden></i></button>
+              <button id="quest-repeat" type="button" data-action="quest-tab" data-id="repeat" aria-pressed="false">반복 퀘스트 <i hidden></i></button>
+            </div>
+            <div id="quest-list"></div>
+          </section>
+        </div>
+        <section id="panel" class="panel" aria-label="게임 메뉴" hidden></section>
+
+        <footer class="footer">
+          <span id="save-indicator">자동 저장</span>
+          <div class="footer-actions">
+            <button id="pause" type="button">전투 일시정지</button>
+            <button id="sound" type="button">소리 켜기</button>
+            <button data-action="help" type="button">도움말</button>
+            <button class="reset-link" data-action="reset-request" type="button">데이터 초기화</button>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <nav class="navigation" aria-label="게임 화면">
+      <button class="nav-button active" id="tab-hunt" aria-current="page" data-action="tab" data-id="hunt"><img src="assets/ui/hunt.png" alt=""><span>사냥</span><i id="quest-dot" hidden></i></button>
+      <button class="nav-button" id="tab-growth" data-action="tab" data-id="growth"><img src="assets/ui/growth.png" alt=""><span>성장</span></button>
+      <button class="nav-button" id="tab-gear" data-action="tab" data-id="gear"><img src="assets/ui/gear.png" alt=""><span>장비</span></button>
+      <button class="nav-button" id="tab-dungeon" data-action="tab" data-id="dungeon"><img src="assets/ui/dungeon.png" alt=""><span>던전</span></button>
+      <button class="nav-button" id="tab-course" data-action="tab" data-id="course"><img src="assets/ui/course.png" alt=""><span>과목</span></button>
+      <button class="nav-button" id="tab-draw" data-action="tab" data-id="draw"><img src="assets/ui/draw.png" alt=""><span>뽑기</span><i id="draw-dot" hidden></i></button>
+    </nav>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+</body>
+</html>
